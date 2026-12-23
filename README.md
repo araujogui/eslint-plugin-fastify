@@ -70,6 +70,7 @@ export default defineConfig([
 | :------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------- | :-: |
 | [fastify/require-body-schema](./docs/rules/require-body-schema.md)         | Require POST, PUT and PATCH routes to define a body schema so the request body is validated   | ✅  |
 | [fastify/require-response-schema](./docs/rules/require-response-schema.md) | Require routes to define a response schema so replies are serialized with fast-json-stringify | ✅  |
+| [fastify/require-return-reply](./docs/rules/require-return-reply.md)       | Require async functions that call `reply.send()` to return or await the reply                 | ✅  |
 
 ## Development
 
