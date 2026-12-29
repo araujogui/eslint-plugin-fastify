@@ -75,10 +75,10 @@ export default defineConfig([
 ## Development
 
 ```sh
-pnpm install
-pnpm test     # run tests (node:test)
-pnpm lint     # lint with ESLint
-pnpm format   # format with Prettier
+npm install
+npm test         # run tests (node:test)
+npm run lint     # lint with ESLint
+npm run format   # format with Prettier
 ```
 
 To add a rule:
@@ -86,6 +86,19 @@ To add a rule:
 1. Create `lib/rules/<rule-name>.js` using `createRule` from `lib/utils/create-rule.js`, with `requiresTypeChecking: true` in `meta.docs`. Get type information from `ESLintUtils.getParserServices(context)`. Register the rule in `lib/rules/index.js`.
 2. Add tests in `test/rules/<rule-name>.test.js` using the `ruleTester` from `test/rule-tester.js`, which runs with type information.
 3. Document it in `docs/rules/<rule-name>.md` and in the [Rules](#rules) table above as `fastify/<rule-name>`.
+
+### Releasing
+
+Releases are automated with [semantic-release](https://github.com/semantic-release/semantic-release). Every push to `main` is analyzed, and the commit messages, which must follow [Conventional Commits](https://www.conventionalcommits.org), determine the next version:
+
+| Commit                                            | Release |
+| :------------------------------------------------ | :------ |
+| `fix: ...`, `perf: ...`                           | Patch   |
+| `feat: ...`                                       | Minor   |
+| Any type with a `BREAKING CHANGE: ...` footer     | Major   |
+| `docs: ...`, `chore: ...`, `test: ...` and others | None    |
+
+The version is taken from git tags; the `version` in `package.json` is only updated in the published package.
 
 ## License
 
